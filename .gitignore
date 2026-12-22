@@ -1,0 +1,28 @@
+# Build artifacts and local release output
+.build/
+output/
+dist/
+*.app/
+*.zip
+*.dmg
+*.dSYM/
+SHA256SUMS
+
+# macOS and editor files
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult/
+
+# Secrets and local logs
+.env
+.env.*
+*.key
+*.p8
+*.pem
+*.p12
+*.keychain*
+*.mobileprovision
+*.provisionprofile
+*.log
