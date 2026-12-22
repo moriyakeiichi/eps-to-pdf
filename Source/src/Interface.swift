@@ -4,6 +4,9 @@ import AppKit
 struct MainView:View {
     @ObservedObject var model:Workspace
     let accent=Color(nsColor:NSColor(srgbRed:0.02, green:0.46,blue:0.51,alpha:1))
+    var appVersion:String {
+        Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "1.3"
+    }
     var body:some View {
         VStack(spacing:0) {
             HStack(spacing:0) {
@@ -77,8 +80,17 @@ struct MainView:View {
                                     if sheet.numberingIssue != nil {
                                         Text("開始番号を確認").font(.caption).foregroundStyle(.orange)
                                     } else {
-                                        Text(sheet.numberRange + (sheet.requestedStart.isEmpty ? "" : " ・ 開始指定"))
-                                            .font(.caption).opacity(0.85)
+                                        HStack(spacing:5) {
+                                            Text(sheet.numberRange + (sheet.requestedStart.isEmpty ? "" : " ・ 開始指定"))
+                                                .font(.caption).opacity(0.85)
+                                            if sheet.edit.manual {
+                                                Text("手動")
+                                                    .font(.caption2.weight(.semibold))
+                                                    .padding(.horizontal,5).padding(.vertical,1)
+                                                    .background(Color.orange.opacity(0.18),in:Capsule())
+                                                    .foregroundStyle(.orange)
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -150,6 +162,7 @@ struct MainView:View {
                     Text("EPSを選択すると開始番号を指定できます").foregroundStyle(.secondary).font(.callout)
                 }
             }
+            let isManual = model.selected?.edit.manual == true
             HStack(spacing:11) {
                 Text("自動配置").fontWeight(.medium)
                 Picker("図の間隔",selection:$model.style.spacing) {
@@ -163,6 +176,24 @@ struct MainView:View {
                     Text("右 → 左").tag(true)
                 }.fixedSize()
                 Spacer()
+            }
+            .opacity(isManual ? 0.55 : 1)
+            if isManual {
+                HStack(spacing:10) {
+                    Label("このEPSは手動配置です（上の自動配置設定は反映されません）",systemImage:"hand.draw.fill")
+                        .font(.callout)
+                        .foregroundStyle(.orange)
+                        .fixedSize(horizontal:false,vertical:true)
+                    Spacer()
+                    Button("自動配置に戻す"){model.automatic()}
+                        .buttonStyle(.borderedProminent)
+                        .tint(.orange)
+                        .controlSize(.small)
+                }
+                .padding(.horizontal,11).padding(.vertical,7)
+                .background(Color.orange.opacity(0.11),in:RoundedRectangle(cornerRadius:8))
+                .overlay(RoundedRectangle(cornerRadius:8).strokeBorder(Color.orange.opacity(0.35),lineWidth:1))
+                .help("他の「自動配置」のEPSには上の設定が反映されます。")
             }
         }.controlSize(.regular)
     }
@@ -187,6 +218,12 @@ struct MainView:View {
                 if model.number {
                     Text(sheet.edit.points.isEmpty ? "番号なし" : "\(sheet.numberRange)（\(sheet.edit.points.count)点）")
                         .foregroundStyle(accent).fontWeight(.semibold)
+                    Label(sheet.edit.manual ? "手動配置" : "自動配置",
+                          systemImage:sheet.edit.manual ? "hand.draw" : "sparkles")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal,8).padding(.vertical,2)
+                        .background((sheet.edit.manual ? Color.orange : accent).opacity(0.14),in:Capsule())
+                        .foregroundStyle(sheet.edit.manual ? .orange : accent)
                 }
                 Spacer()
                 Button {model.zoom=max(1,model.zoom/1.5)} label:{Image(systemName:"minus.magnifyingglass")}.disabled(model.zoom<=1)
@@ -216,7 +253,8 @@ struct MainView:View {
                         Button {model.undo()} label:{Label("元に戻す",systemImage:"arrow.uturn.backward")}
                             .disabled(sheet.history.isEmpty).keyboardShortcut("z")
                         Spacer()
-                        Text(sheet.edit.manual ? "手動配置" : "自動配置").foregroundStyle(.secondary)
+                        Text(sheet.edit.manual ? "手動配置中（自動配置に戻すと手動編集はリセットされます）" : "プレビューを操作すると手動配置になります")
+                            .font(.caption).foregroundStyle(.secondary)
                     }
                     Text("クリックで追加　 ドラッグで移動　 右クリックで削除・順番変更")
                         .font(.callout).foregroundStyle(.secondary).frame(maxWidth:.infinity,alignment:.leading)
@@ -260,7 +298,15 @@ struct MainView:View {
                         .buttonStyle(.borderedProminent).controlSize(.large).disabled(model.ready==0 || model.issueText != nil)
                 }
             }
-        }.padding(.horizontal,19).padding(.vertical,14)
+            HStack {
+                Spacer()
+                Text("v\(appVersion)")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+            .padding(.top,-2)
+        }.padding(.horizontal,19).padding(.top,14).padding(.bottom,8)
     }
 }
 

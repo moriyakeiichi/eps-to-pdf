@@ -49,9 +49,9 @@ with tempfile.TemporaryDirectory(prefix="eps-build-") as stage:
     shutil.copy(helper, helpers / "gs")
     run("codesign", "--force", "--sign", "-", helpers / "gs")
     info = dict(CFBundleName="EPS2PDF", CFBundleDisplayName="EPS2PDF", CFBundleExecutable="EPS2PDF",
-                CFBundleIdentifier="local.pdfdroptools.eps2pdf", CFBundleVersion="3",
+                CFBundleIdentifier="local.pdfdroptools.eps2pdf", CFBundleVersion="4",
                 CFBundleDevelopmentRegion="ja", CFBundleLocalizations=["ja"],
-                CFBundleShortVersionString="1.2", CFBundlePackageType="APPL",
+                CFBundleShortVersionString="1.3", CFBundlePackageType="APPL",
                 CFBundleIconFile="AppIcon", NSHighResolutionCapable=True,
                 LSMinimumSystemVersion="13.0", NSSupportsAutomaticGraphicsSwitching=True,
                 NSHumanReadableCopyright="EPS2PDF • Ghostscript 10.08.0 • AGPL-3.0-or-later",

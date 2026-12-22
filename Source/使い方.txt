@@ -1,5 +1,5 @@
 EPS2PDF　|　Mac用 EPS → PDF 変換
-バージョン 1.2　　Apple Silicon（M1以降）・macOS 13以降
+バージョン 1.3　　Apple Silicon（M1以降）・macOS 13以降
 
 ■ はじめに
 

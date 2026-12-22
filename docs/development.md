@@ -43,7 +43,7 @@ bash test.sh "/path/to/EPS2PDF.app/Contents/Helpers/gs"
 bash test-ui.sh "/path/to/EPS2PDF.app/Contents/Helpers/gs"
 ```
 
-v1.2 の確認環境は Apple Silicon、macOS 26.7.3、Xcode 27.2、Swift 6.4.2 です。`test.sh`（60件）と `test-ui.sh`（UI操作・バッチ連番・3桁揃え・重複警告・PDF/EPS書き出し検証）のすべてが合格しました。
+v1.3 の確認環境は Apple Silicon、macOS 26.7.3、Xcode 27.2、Swift 6.4.2 です。`test.sh`（60件）と `test-ui.sh`（UI操作・バッチ連番・3桁揃え・重複警告・PDF/EPS書き出し検証）のすべてが合格しました。
 
 ## コードの構成
 
